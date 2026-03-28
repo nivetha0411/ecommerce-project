@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #fb3272;
+            --brand-dark: #1d1d1f;
+            --bg-light: #fbfbfd;
+            --glass: rgba(255, 255, 255, 0.8);
+            --border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            margin: 0; padding: 40px 5%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--brand-dark);
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .orb {
+            position: fixed; width: 800px; height: 800px;
+            background: var(--brand-primary); filter: blur(160px);
+            opacity: 0.05; z-index: -1; border-radius: 50%;
+        }
+        .orb-1 { top: -300px; left: -200px; }
+
+        .header-section { text-align: center; width: 100%; max-width: 1000px; margin-bottom: 40px; }
+        h2 { font-size: 2.2rem; font-weight: 800; margin: 0; letter-spacing: -1.5px; }
+
+        .admin-nav {
+            display: flex; gap: 10px; margin-bottom: 30px;
+            background: #eee; padding: 5px; border-radius: 15px; width: fit-content;
+        }
+        .nav-btn {
+            padding: 10px 25px; border-radius: 10px; text-decoration: none;
+            font-weight: 700; font-size: 0.85rem; color: #86868b; transition: 0.3s;
+        }
+        .nav-btn.active { background: white; color: var(--brand-dark); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        .table-container {
+            width: 100%; max-width: 1150px;
+            background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px; padding: 25px; border: 1px solid var(--border);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.04);
+        }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0 12px; }
+        th { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #86868b; padding: 15px 20px; text-align: left; }
+        td { padding: 20px; background: rgba(255,255,255,0.6); vertical-align: middle; }
+
+        tr td:first-child { border-radius: 20px 0 0 20px; border-left: 1px solid #f0f0f0; }
+        tr td:last-child { border-radius: 0 20px 20px 0; border-right: 1px solid #f0f0f0; }
+
+        .order-id {
+            font-family: monospace; font-weight: 800; color: var(--brand-primary);
+            background: rgba(251, 50, 114, 0.08); padding: 6px 12px; border-radius: 10px;
+        }
+
+        .customer-name { font-weight: 700; font-size: 1rem; color: var(--brand-dark); }
+        .address-text { font-size: 0.8rem; color: #86868b; line-height: 1.4; margin-top: 4px; }
+
+        .item-badge {
+            font-size: 0.75rem; padding: 4px 10px; background: #fff; border: 1px solid #eee;
+            border-radius: 8px; display: inline-block; margin: 2px; font-weight: 600;
+        }
+
+        .status-tag {
+            padding: 8px 14px; border-radius: 12px; font-size: 0.7rem;
+            font-weight: 800; text-transform: uppercase; display: inline-block;
+        }
+        .status-Placed { background: #E3F2FD; color: #1E88E5; }
+        .status-Processing { background: #FFF3E0; color: #FB8C00; }
+        .status-Shipped { background: #F3E5F5; color: #8E24AA; }
+        .status-Delivered { background: #E8F5E9; color: #43A047; }
+        .status-Cancelled { background: #FFEBEE; color: #E53935; }
+
+        select {
+            padding: 10px; border-radius: 12px; border: 1px solid #e5e5e7;
+            font-family: inherit; font-size: 0.85rem; background: white; outline: none;
+        }
+
+        .update-btn {
+            background: var(--brand-dark); color: white; border: none;
+            padding: 11px 20px; border-radius: 12px; cursor: pointer;
+            font-weight: 700; font-size: 0.75rem; margin-left: 8px; transition: 0.3s;
+        }
+        .update-btn:hover { background: var(--brand-primary); transform: translateY(-2px); }
+
+        .live-link { margin-top: 30px; color: #86868b; text-decoration: none; font-weight: 600; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+
+<div class="header-section">
+    <h2 style="color: var(--brand-primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px;">Executive Panel</h2>
+    <h2>Customer Orders</h2>
+</div>
+
+<div class="admin-nav">
+    <a href="/products/dashboard" class="nav-btn">Inventory</a>
+    <a href="/order/admin" class="nav-btn active">Manage Orders</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Ref ID</th>
+                <th>Customer Details</th>
+                <th>Purchase Items</th>
+                <th>Total Value</th>
+                <th>Current Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (orders && orders.length > 0) { %>
+                <% orders.forEach(order => { %>
+                    <tr>
+                        <td>
+                            <span class="order-id">#<%= order._id.toString().slice(-6).toUpperCase() %></span>
+                        </td>
+                        <td>
+                            <div class="customer-name"><%= order.user %></div>
+                            <div class="address-text">📍 <%= order.address %></div>
+                        </td>
+                        <td style="max-width: 250px;">
+                            <% order.items.forEach(item => { %>
+                                <span class="item-badge"><%= item.quantity %>x <%= item.name %></span>
+                            <% }) %>
+                        </td>
+                        <td>
+                            <span style="font-weight: 800; font-size: 1.1rem;">₹<%= order.totalAmount %></span>
+                        </td>
+                        <td>
+                            <span class="status-tag status-<%= order.status %>">
+                                <%= order.status %>
+                            </span>
+                        </td>
+                        <td>
+                            <form action="/order/admin/status/<%= order._id %>" method="POST" style="display:flex; align-items:center;">
+                                <select name="status">
+                                    <option value="Placed" <%= order.status=='Placed'?'selected':'' %>>Placed</option>
+                                    <option value="Processing" <%= order.status=='Processing'?'selected':'' %>>Processing</option>
+                                    <option value="Shipped" <%= order.status=='Shipped'?'selected':'' %>>Shipped</option>
+                                    <option value="Delivered" <%= order.status=='Delivered'?'selected':'' %>>Delivered</option>
+                                    <option value="Cancelled" <%= order.status=='Cancelled'?'selected':'' %>>Cancelled</option>
+                                </select>
+                                <button type="submit" class="update-btn">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 80px; color: #86868b;">
+                        <div style="font-size: 3rem; margin-bottom: 10px;">📦</div>
+                        No orders found in your boutique.
+                    </td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>
+
+<a href="/" class="live-link">← Return to Storefront</a>
+
+</body>
+</html>

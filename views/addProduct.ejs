@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | Admin Boutique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #fb3272;
+            --bg-light: #fbfbfd;
+            --text-main: #1d1d1f;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            margin: 0; padding: 40px 0;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            display: flex; justify-content: center; align-items: center;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed; width: 600px; height: 600px;
+            background: var(--brand-primary); filter: blur(140px);
+            opacity: 0.08; z-index: -1; border-radius: 50%;
+        }
+        .orb-1 { top: -150px; right: -100px; }
+        .orb-2 { bottom: -150px; left: -100px; }
+
+        .admin-container { width: 100%; max-width: 550px; padding: 20px; z-index: 10; }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 45px; border-radius: 35px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+        }
+
+        .header-section { text-align: center; margin-bottom: 35px; }
+        .header-section h2 { font-size: 1.8rem; font-weight: 800; margin: 0; letter-spacing: -1px; color: var(--text-main); }
+        .header-section p { color: #86868b; font-size: 0.9rem; margin-top: 8px; }
+
+        label {
+            display: block; font-size: 0.75rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 10px; color: #86868b;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%; padding: 16px; margin-bottom: 22px;
+            border: 1px solid #e5e5e7; border-radius: 16px;
+            background: rgba(255,255,255,0.5); font-family: inherit;
+            font-size: 15px; box-sizing: border-box; transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--brand-primary);
+            background: white; box-shadow: 0 0 0 4px rgba(251, 50, 114, 0.1);
+        }
+
+        .flex-row { display: flex; gap: 15px; }
+
+        .file-box {
+            background: #fff; border: 2px dashed #e5e5e7;
+            padding: 25px; border-radius: 20px;
+            text-align: center; margin-bottom: 30px; transition: 0.3s;
+        }
+        .file-box:hover { border-color: var(--brand-primary); background: rgba(251, 50, 114, 0.02); }
+
+        .submit-btn {
+            width: 100%; padding: 18px;
+            background: var(--text-main); color: white;
+            border: none; border-radius: 18px;
+            font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .submit-btn:hover {
+            background: var(--brand-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(251, 50, 114, 0.25);
+        }
+
+        .back-link {
+            display: block; text-align: center; margin-top: 25px;
+            text-decoration: none; color: #86868b;
+            font-size: 0.85rem; font-weight: 600; transition: 0.2s;
+        }
+        .back-link:hover { color: var(--brand-primary); }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="admin-container">
+        <div class="glass-card">
+            <div class="header-section">
+                <h2>Add New Piece</h2>
+                <p>Curate your boutique collection</p>
+            </div>
+
+            <form action="/products/add" method="POST" enctype="multipart/form-data">
+                
+                <label>Product Title</label>
+                <input type="text" name="name" placeholder="Name of the product" required>
+
+                <div class="flex-row">
+                    <div style="flex:1;">
+                        <label>Price (₹)</label>
+                        <input type="number" name="price" placeholder="0.00" required>
+                    </div>
+                    <div style="flex:1;">
+                        <label>Inventory</label>
+                        <input type="number" name="stock" value="10" required>
+                    </div>
+                </div>
+
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="" disabled selected>-- Choose Category --</option>
+                    <option value="Dresses">Dresses</option>
+                    <option value="Outerwear">Outerwear</option>
+                    <option value="Tops">Tops</option>
+                    <option value="Bottoms">Bottoms</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Premium">Premium</option>
+                </select>
+
+                <label>Brief Description</label>
+                <textarea name="description" rows="3" placeholder="Describe the style, fabric, or fit..."></textarea>
+
+                <div class="file-box">
+                    <label>Product Photography</label>
+                    <input type="file" name="image" accept="image/*" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Publish to Store ✨</button>
+                <a href="/products/dashboard" class="back-link">Discard and Return</a>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

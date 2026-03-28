@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | The Modern Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #fb3272;
+            --brand-dark: #1d1d1f;
+            --bg-light: #fbfbfd;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 60px 20px;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Ambient Background Orb */
+        .orb {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: var(--brand-primary);
+            filter: blur(140px);
+            opacity: 0.04;
+            z-index: -1;
+            top: -100px;
+            right: -100px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--brand-dark);
+            margin-bottom: 40px;
+        }
+
+        .orders-container {
+            max-width: 700px;
+            width: 100%;
+        }
+
+        .order-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 30px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .order-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(251, 50, 114, 0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .order-id {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #86868b;
+        }
+
+        /* Dynamic Status Badge */
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-pending { background: #fff4e5; color: #ff9800; }
+        .status-shipped { background: #e3f2fd; color: #2196f3; }
+        .status-delivered { background: #e8f5e9; color: #4caf50; }
+
+        .order-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .info-label {
+            display: block;
+            font-size: 0.65rem;
+            color: #86868b;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--brand-dark);
+            font-size: 0.95rem;
+        }
+
+        .product-section { margin-top: 20px; }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            color: #424245;
+        }
+
+        .product-item b { color: var(--brand-primary); }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 40px;
+            border: 1px solid #e5e5e7;
+        }
+
+        .btn-shop {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: var(--brand-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .btn-shop:hover { background: var(--brand-primary); }
+    </style>
+</head>
+<body>
+
+    <div class="orb"></div>
+
+    <h2>Order History</h2>
+
+    <div class="orders-container">
+        <% if (orders && orders.length > 0) { %>
+            <% orders.forEach(order => { %>
+                <div class="order-card">
+                    <div class="order-header">
+                        <span class="order-id">REF: #<%= order._id.toString().slice(-6).toUpperCase() %></span>
+                        <% 
+                            let statusClass = 'status-pending';
+                            if(order.status === 'Shipped') statusClass = 'status-shipped';
+                            if(order.status === 'Delivered') statusClass = 'status-delivered';
+                        %>
+                        <span class="status-badge <%= statusClass %>">
+                            <%= order.status %>
+                        </span>
+                    </div>
+
+                    <div class="order-info">
+                        <div>
+                            <span class="info-label">Investment</span>
+                            <span class="info-value">₹<%= order.totalAmount.toLocaleString('en-IN') %></span>
+                        </div>
+                        <div>
+                            <span class="info-label">Ordered On</span>
+                            <span class="info-value"><%= order.createdAt.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) %></span>
+                        </div>
+                    </div>
+
+                    <div class="product-section">
+                        <span class="info-label" style="margin-bottom: 12px;">Manifest</span>
+                        <% order.items.forEach(item => { %>
+                            <div class="product-item">
+                                <span><%= item.productId ? item.productId.name : 'Boutique Item' %></span>
+                                <b>× <%= item.quantity %></b>
+                            </div>
+                        <% }) %>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <div class="empty-state">
+                <p style="color: #86868b; margin-bottom: 10px;">Your wardrobe is waiting.</p>
+                <a href="/products" class="btn-shop">Explore Collection</a>
+            </div>
+        <% } %>
+    </div>
+
+    <a href="/products" style="margin-top: 40px; color: #86868b; text-decoration: none; font-size: 0.8rem; font-weight: 600;">← Back to Shop</a>
+
+</body>
+</html>

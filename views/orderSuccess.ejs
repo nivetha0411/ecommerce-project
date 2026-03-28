@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | The Modern Style</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand: #fb3272; --dark: #1d1d1f; --bg: #fbfbfd; }
+        body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        
+        .orb { position: absolute; width: 600px; height: 600px; background: var(--brand); filter: blur(140px); opacity: 0.1; z-index: -1; border-radius: 50%; }
+        
+        .success-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(30px);
+            padding: 50px 30px; border-radius: 40px;
+            text-align: center; border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.06);
+            max-width: 450px; width: 90%;
+        }
+
+        .icon-box {
+            font-size: 50px; margin-bottom: 25px;
+            animation: bounce 2s infinite;
+        }
+
+        h1 { font-weight: 800; letter-spacing: -2px; color: var(--dark); margin: 0 0 15px; }
+        p { color: #86868b; line-height: 1.6; margin-bottom: 30px; }
+
+        .order-tag {
+            background: rgba(251, 50, 114, 0.08);
+            color: var(--brand);
+            padding: 10px 20px; border-radius: 1000px; /* Fully rounded */
+            font-weight: 800; font-size: 0.85rem; letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        .actions { margin-top: 40px; display: flex; flex-direction: column; gap: 15px; }
+
+        .btn-primary {
+            background: var(--dark); color: white;
+            text-decoration: none; padding: 18px;
+            border-radius: 20px; font-weight: 700; transition: 0.4s;
+        }
+        .btn-primary:hover { background: var(--brand); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(251, 50, 114, 0.2); }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body>
+    <div class="orb" style="top: -200px; right: -100px;"></div>
+    <div class="orb" style="bottom: -200px; left: -100px;"></div>
+
+    <div class="success-card">
+        <div class="icon-box">✨</div>
+        <h1>Order Placed!</h1>
+        
+        <p>Thank you, <strong><%= locals.user ? user.username : 'Customer' %></strong>! Your collection has been curated and is ready for processing.</p>
+        
+        <span class="order-tag">REF: #<%= orderId.toString().slice(-6).toUpperCase() %></span>
+
+        <div class="actions">
+            <a href="/products" class="btn-primary">Continue Shopping</a>
+        </div>
+    </div>
+</body>
+</html>

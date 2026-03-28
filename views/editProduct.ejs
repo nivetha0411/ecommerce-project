@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Product | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-primary: #fb3272;
+            --brand-dark: #1d1d1f;
+            --bg-light: #fbfbfd;
+            --glass: rgba(255, 255, 255, 0.7);
+            --border: rgba(255, 255, 255, 0.5);
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Ambient Orbs */
+        .orb {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: var(--brand-primary);
+            filter: blur(140px);
+            opacity: 0.06;
+            z-index: -1;
+            border-radius: 50%;
+        }
+        .orb-1 { top: -150px; left: -100px; }
+
+        .admin-box {
+            max-width: 500px;
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 45px;
+            border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header-section h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -1px;
+            color: var(--brand-dark);
+        }
+
+        .header-section p {
+            color: #86868b;
+            font-size: 0.9rem;
+            margin-top: 8px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: #86868b;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 22px;
+            border: 1px solid #e5e5e7;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.5);
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(251, 50, 114, 0.1);
+        }
+
+        /* Enhanced Preview Section */
+        .preview-container {
+            background: #fff;
+            border: 1px solid #e5e5e7;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .preview-img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+        }
+
+        .file-input-wrapper {
+            flex: 1;
+            text-align: left;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--brand-dark);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .submit-btn:hover {
+            background: var(--brand-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(251, 50, 114, 0.25);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #86868b;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .back-link:hover { color: var(--brand-primary); }
+
+        .flex-row { display: flex; gap: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+
+    <div class="admin-box">
+        <div class="header-section">
+            <h2>Refine Details</h2>
+            <p>Updating: <%= product.name %></p>
+        </div>
+        
+        <form action="/products/edit/<%= product._id %>" method="POST" enctype="multipart/form-data">
+            
+            <label>Title</label>
+            <input type="text" name="name" value="<%= product.name %>" required>
+
+            <div class="flex-row">
+                <div style="flex:1;">
+                    <label>Price (₹)</label>
+                    <input type="number" name="price" value="<%= product.price %>" required>
+                </div>
+                <div style="flex:1;">
+                    <label>In Stock</label>
+                    <input type="number" name="stock" value="<%= product.stock %>" min="0" required>
+                </div>
+            </div>
+
+            <label>Category</label>
+            <select name="category" required>
+                <% ["Dresses", "Outerwear", "Bags", "Accessories", "Skin Care", "Makeup"].forEach(function(cat) { %>
+                    <option value="<%= cat %>" <%= product.category === cat ? 'selected' : '' %> >
+                        <%= cat %>
+                    </option>
+                <% }); %>
+            </select>
+
+            <label>Product Story</label>
+            <textarea name="description" rows="3"><%= product.description %></textarea>
+
+            <div class="preview-container">
+                <img src="<%= product.image %>" class="preview-img">
+                <div class="file-input-wrapper">
+                    <label style="margin-bottom:5px; font-size: 0.65rem;">Replace Media</label>
+                    <input type="file" name="image" accept="image/*" style="font-size: 11px;">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Save Masterpiece ✨</button>
+            
+            <a href="/products/dashboard" class="back-link">Discard Changes</a>
+        </form>
+    </div>
+
+</body>
+</html>

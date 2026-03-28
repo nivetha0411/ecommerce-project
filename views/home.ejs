@@ -1,0 +1,53 @@
+<body>
+
+    <nav>
+        <a href="/" class="logo">ECO<span>MMERCE.</span></a>
+        <div class="nav-actions">
+            <a href="/products" class="btn-link">Shop</a>
+            <a href="/cart" class="btn-link">Bag</a>
+            <a href="/user/logout" class="btn-logout">Sign Out</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-hero">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <span class="welcome-badge">Account Dashboard</span>
+        
+        <h1>Welcome, <span><%= user.username %>.</span></h1>
+        <p class="subtitle">Your curated destination for modern fashion. We've updated our collection with <%= Math.floor(Math.random() * 10) + 5 %> new arrivals just for you.</p>
+
+        <div class="action-grid">
+            <a href="/products" class="card">
+                <div class="icon-circle">🛍️</div>
+                <h3>Explore Store</h3>
+                <p>Browse our latest arrivals in premium cosmetics and fashion.</p>
+            </a>
+
+            <a href="/user/orders" class="card">
+                <div class="icon-circle">📦</div>
+                <h3>My Orders</h3>
+                <p>Track your active shipments and view past boutique purchases.</p>
+            </a>
+
+            <% if (user.isAdmin) { %>
+            <a href="/admin/dashboard" class="card" style="border: 1px solid var(--brand-primary);">
+                <div class="icon-circle" style="background: rgba(251, 50, 114, 0.1);">👑</div>
+                <h3>Admin Panel</h3>
+                <p>Manage products, update stock levels, and oversee customer orders.</p>
+            </a>
+            <% } %>
+
+            <a href="/user/settings" class="card">
+                <div class="icon-circle">⚙️</div>
+                <h3>Settings</h3>
+                <p>Update your shipping address and account security preferences.</p>
+            </a>
+        </div>
+
+        <div class="footer-tag">The Modern Style © 2026 | Boutique Control</div>
+    </main>
+
+</body>
+</html>

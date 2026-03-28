@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> | Product Details</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .product-card { background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; margin-top: 30px; }
+        .product-img { width: 100%; height: 500px; object-fit: cover; }
+        .price-text { font-size: 30px; color: #2ecc71; font-weight: bold; }
+        .category-badge { background: #3498db; color: white; padding: 5px 15px; border-radius: 20px; font-size: 14px; text-transform: uppercase; }
+        .ai-recommendation-box { margin-top: 50px; padding: 20px 0; }
+        .related-card { border: none; transition: 0.3s; border-radius: 10px; }
+        .related-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+<div class="container mb-5">
+    <div class="pt-4">
+        <a href="/products" class="btn btn-outline-secondary btn-sm">← Back to Gallery</a>
+    </div>
+
+    <div class="row product-card p-4">
+        <div class="col-md-6">
+            <img src="<%= product.image %>" class="product-img rounded" alt="<%= product.name %>">
+        </div>
+        <div class="col-md-6">
+            <span class="category-badge"><%= product.category %></span>
+            <h1 class="mt-3 font-weight-bold"><%= product.name %></h1>
+            <p class="text-muted small">Product ID: <%= product._id %></p>
+            <hr>
+            <p class="price-text">₹<%= formattedPrice %></p>
+            
+            <h5 class="mt-4">Overview:</h5>
+            <p class="text-secondary"><%= product.description %></p>
+            
+            <div class="mt-4">
+                <strong>Inventory:</strong> 
+                <% if(product.stock > 0) { %>
+                    <span class="badge badge-success">In Stock (<%= product.stock %>)</span>
+                <% } else { %>
+                    <span class="badge badge-danger">Out of Stock</span>
+                <% } %>
+            </div>
+
+            <form action="/cart/add" method="POST" class="mt-5">
+                <input type="hidden" name="productId" value="<%= product._id %>">
+                <button type="submit" class="btn btn-warning btn-lg btn-block font-weight-bold" 
+                    <%= product.stock <= 0 ? 'disabled' : '' %>>
+                    <%= product.stock > 0 ? '🛒 ADD TO BAG' : 'OUT OF STOCK' %>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="ai-recommendation-box">
+        <h3 class="font-weight-bold mb-4">🤖 AI Recommended For You</h3>
+        <p class="text-muted">Smart matching based on your interest in <strong><%= product.category %></strong>:</p>
+        <hr>
+        <div class="row mt-4">
+            <% if (relatedProducts && relatedProducts.length > 0) { %>
+                <% relatedProducts.forEach(item => { %>
+                    <div class="col-md-3 col-sm-6 mb-4">
+                        <div class="card related-card h-100 shadow-sm">
+                            <a href="/products/view/<%= item._id %>">
+                                <img src="<%= item.image %>" class="card-img-top" alt="<%= item.name %>" style="height: 200px; object-fit: cover;">
+                            </a>
+                            <div class="card-body text-center">
+                                <h6 class="card-title text-truncate font-weight-bold"><%= item.name %></h6>
+                                <p class="text-success font-weight-bold">₹<%= item.price %></p>
+                                <a href="/products/view/<%= item._id %>" class="btn btn-sm btn-outline-primary btn-block">Quick View</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12 text-center py-5">
+                    <p class="text-muted font-italic">Analyzing more products for your personal recommendations...</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-dark text-white text-center py-4 mt-5">
+    <p class="mb-0">&copy; 2024 AI Store Management | Designed for Final Project</p>
+</footer>
+
+</body>
+</html>

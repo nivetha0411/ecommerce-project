@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Us | The Modern Style</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink: #fb3272; --dark: #1a1a1c; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top right, #fce4ec, #ffffff); font-family: 'Plus Jakarta Sans', sans-serif; display: flex; justify-content: center; align-items: center; }
+    .auth-card { display: flex; width: 900px; height: 550px; background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+    .brand-side { flex: 1; background: var(--pink); padding: 50px; color: white; display: flex; flex-direction: column; justify-content: center; }
+    .form-side { flex: 1.2; padding: 50px; position: relative; }
+    
+    .alert { padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; text-align: center; font-weight: 600; }
+    .alert-error { background: #fee2e2; color: #dc2626; border: 1px solid #fecaca; }
+
+    h2 { font-weight: 800; font-size: 2rem; margin-bottom: 5px; }
+    .input-group { margin-bottom: 15px; }
+    label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #999; display: block; margin-bottom: 5px; }
+    input { width: 100%; padding: 14px; border: 2px solid #f0f0f0; border-radius: 12px; outline: none; transition: 0.3s; background: #fafafa; }
+    input:focus { border-color: var(--pink); background: white; }
+    .btn { background: var(--dark); color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+    .btn:hover { background: var(--pink); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(251, 50, 114, 0.2); }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand-side">
+      <h1>The<br>Modern<br>Style.</h1>
+      <p>Your journey to elite fashion starts here.</p>
+    </div>
+    <div class="form-side">
+      <h2>Join Us.</h2>
+      <p style="color: #888; margin-bottom: 25px;">Create your account today.</p>
+
+      <% if (locals.error) { %>
+        <div class="alert alert-error">⚠️ <%= error %></div>
+      <% } %>
+
+      <form action="/user/register" method="POST">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" name="username" placeholder="Nivetha S" required>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="name@example.com" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn">Create Account</button>
+        <p style="text-align: center; font-size: 14px; margin-top: 20px;">
+          Member already? <a href="/user/login" style="color: var(--pink); font-weight: 700; text-decoration: none;">Sign In</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
